@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Rutina de relajación y bienestar mental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --bg-elevated: #ffffff;
+      --panel: #f7f9fc;
+      --text: #142235;
+      --muted: #506176;
+      --border: #d6e0eb;
+      --primary: #244a73;
+      --primary-strong: #1a3959;
+      --accent: #4d78a8;
+      --accent-soft: #d8e6f5;
+      --success: #245b4a;
+      --warning: #845a19;
+      --shadow: 0 10px 30px rgba(20, 34, 53, 0.08);
+      --focus: 0 0 0 3px rgba(77, 120, 168, 0.32);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --max-width: 1200px;
+      --breath-size: 180px;
+      --transition: 200ms ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1722;
+      --bg-elevated: #162131;
+      --panel: #1b2838;
+      --text: #e9f0f7;
+      --muted: #b8c5d3;
+      --border: #2f4257;
+      --primary: #7da7d6;
+      --primary-strong: #9cc0e8;
+      --accent: #8bb5e8;
+      --accent-soft: rgba(139, 181, 232, 0.15);
+      --success: #7bd0ae;
+      --warning: #efc16f;
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.32);
+      --focus: 0 0 0 3px rgba(139, 181, 232, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(77, 120, 168, 0.11), transparent 36%),
+        linear-gradient(180deg, var(--bg), var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a { color: var(--primary); }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero,
+    .card,
+    .instructions {
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      color: var(--primary-strong);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .main-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .step-meta {
+      display: grid;
+      gap: 8px;
+    }
+
+    .step-counter {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--primary-strong);
+      font-weight: 600;
+    }
+
+    .grid-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mini-card strong {
+      font-size: 0.95rem;
+    }
+
+    .mini-card span,
+    .mini-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+
+    .visual-area {
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at center, var(--accent-soft), transparent 60%),
+        linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, transparent), color-mix(in srgb, var(--bg-elevated) 95%, transparent));
+      border: 1px solid var(--border);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .breath-orb {
+      width: var(--breath-size);
+      height: var(--breath-size);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(125, 167, 214, 0.85) 42%, rgba(36, 74, 115, 0.92));
+      color: white;
+      box-shadow:
+        0 0 0 18px rgba(77, 120, 168, 0.08),
+        0 20px 40px rgba(20, 34, 53, 0.18);
+      transform: scale(1);
+      transition: transform 0.9s ease, box-shadow 0.9s ease;
+      padding: 16px;
+    }
+
+    [data-theme="dark"] .breath-orb {
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(139,181,232,0.85) 38%, rgba(28,46,68,0.95));
+    }
+
+    .breath-orb.expand {
+      transform: scale(1.16);
+      box-shadow:
+        0 0 0 28px rgba(77, 120, 168, 0.12),
+        0 22px 46px rgba(20, 34, 53, 0.20);
+    }
+
+    .breath-orb.hold {
+      transform: scale(1.16);
+    }
+
+    .breath-orb.contract {
+      transform: scale(0.9);
+      box-shadow:
+        0 0 0 10px rgba(77, 120, 168, 0.06),
+        0 14px 30px rgba(20, 34, 53, 0.14);
+    }
+
+    .orb-text {
+      display: grid;
+      gap: 6px;
+    }
+
+    .orb-text strong {
+      font-size: 1.35rem;
+    }
+
+    .orb-text span {
+      font-size: 0.96rem;
+      opacity: 0.95;
+    }
+
+    .text-guide {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .instructions-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      min-height: 120px;
+    }
+
+    .instructions-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .instructions-box p {
+      color: var(--muted);
+    }
+
+    .timers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .timer-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .timer-label {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .timer-value {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .progress-stack {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .progress-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 14px;
+      width: 100%;
+      background: color-mix(in srgb, var(--accent-soft) 65%, var(--panel));
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: inherit;
+      transition: width 180ms linear;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-strong);
+    }
+
+    .btn-secondary {
+      background: var(--panel);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .settings-panel {
+      display: grid;
+      gap: 16px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .settings-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .setting-item {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .setting-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .setting-head label,
+    .setting-item legend {
+      font-weight: 600;
+    }
+
+    .setting-item small,
+    .setting-item p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .toggle {
+      appearance: none;
+      width: 52px;
+      height: 30px;
+      border-radius: 999px;
+      background: #9ca9b8;
+      position: relative;
+      transition: background var(--transition);
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: white;
+      transition: transform var(--transition);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .toggle:checked {
+      background: var(--primary);
+    }
+
+    .toggle:checked::after {
+      transform: translateX(22px);
+    }
+
+    .radio-group,
+    .duration-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .radio-group {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .duration-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .duration-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .duration-field label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .duration-field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .duration-summary {
+      margin-top: 4px;
+      font-weight: 700;
+      color: var(--primary-strong);
+    }
+
+    .helper-note,
+    .inline-message {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+    }
+
+    .inline-message[data-kind="warning"] {
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
+      background: color-mix(in srgb, var(--warning) 8%, var(--panel));
+    }
+
+    .inline-message[data-kind="success"] {
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+      background: color-mix(in srgb, var(--success) 8%, var(--panel));
+    }
+
+    .final-screen {
+      display: none;
+      gap: 14px;
+      text-align: center;
+      place-items: center;
+      min-height: 260px;
+    }
+
+    .final-screen.active {
+      display: grid;
+    }
+
+    .final-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--primary-strong);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .instructions {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .instructions ol {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .settings-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .guide-grid,
+      .grid-info,
+      .timers,
+      .duration-grid,
+      .radio-group {
+        grid-template-columns: 1fr;
+      }
+
+      .step-header,
+      .section-title,
+      .setting-head {
+        align-items: stretch;
+      }
+
+      .controls {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .visual-area {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero" aria-labelledby="app-title">
+      <span class="eyebrow">Rutina guiada · 10 minutos</span>
+      <h1 id="app-title">Relajación y bienestar mental</h1>
+      <p>
+        Una rutina estática, accesible y sin instalación para respirar, soltar tensión,
+        recuperar presencia y cerrar con una sensación positiva. Todo funciona en este mismo archivo.
+      </p>
+    </header>
+
+    <div class="layout">
+      <section class="main-panel" aria-label="Rutina guiada">
+        <section class="card" aria-labelledby="current-step-title">
+          <div class="step-header">
+            <div class="step-meta">
+              <span class="step-counter" id="step-counter">Paso 1 de 4</span>
+              <h2 id="current-step-title">Respiración profunda</h2>
+            </div>
+            <div class="status-chip" id="status-chip" aria-live="polite">Lista para comenzar</div>
+          </div>
+
+          <div class="grid-info">
+            <article class="mini-card" aria-labelledby="objective-label">
+              <strong id="objective-label">Objetivo</strong>
+              <p id="step-objective">Regular la respiración y reducir la activación física.</p>
+            </article>
+            <article class="mini-card" aria-labelledby="benefit-label">
+              <strong id="benefit-label">Beneficio esperado</strong>
+              <p id="step-benefit">Mayor calma, foco mental y sensación de control.</p>
+            </article>
+          </div>
+
+          <div class="guide-grid">
+            <div class="visual-area" aria-hidden="true">
+              <div class="breath-orb" id="breath-orb">
+                <div class="orb-text">
+                  <strong id="breath-label">Inhala</strong>
+                  <span id="breath-subtext">Respiración 4-2-6</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-guide">
+              <article class="instructions-box" aria-labelledby="guide-title">
+                <h3 id="guide-title">Guía del paso actual</h3>
+                <p id="step-guide">
+                  Sigue la animación: inhala en 4 segundos, mantén 2 y exhala en 6.
+                </p>
+              </article>
+
+              <article class="instructions-box" aria-labelledby="live-instruction-title">
+                <h3 id="live-instruction-title">Indicación activa</h3>
+                <p id="live-instruction">Cuando inicies la rutina, aquí verás las instrucciones dinámicas.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="timers" aria-label="Temporizadores">
+            <div class="timer-box">
+              <span class="timer-label">Tiempo restante del paso</span>
+              <strong class="timer-value" id="step-time">03:00</strong>
+            </div>
+            <div class="timer-box">
+              <span class="timer-label">Tiempo restante total</span>
+              <strong class="timer-value" id="total-time">10:00</strong>
+            </div>
+          </div>
+
+          <div class="progress-stack">
+            <div class="progress-row">
+              <div class="progress-head">
+                <span>Progreso del paso actual</span>
+                <span id="step-progress-text">0%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Progreso del paso actual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="step-progress"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-head">
+                <span>Progreso total de la rutina</span>
+                <span id="total-progress-text">0%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Progreso global de la rutina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="total-progress"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls" aria-label="Controles de reproducción">
+            <button class="btn btn-primary" id="start-btn" type="button">Iniciar</button>
+            <button class="btn btn-secondary" id="pause-btn" type="button" disabled>Pausar</button>
+            <button class="btn btn-success" id="resume-btn" type="button" disabled>Continuar</button>
+            <button class="btn btn-ghost" id="reset-btn" type="button">Reiniciar</button>
+          </div>
+
+          <div id="final-screen" class="final-screen" tabindex="-1" aria-labelledby="final-title">
+            <div class="final-icon" aria-hidden="true">✓</div>
+            <h3 id="final-title">Rutina completada</h3>
+            <p id="final-message">Has terminado esta práctica. Tómate unos segundos para notar cómo estás ahora.</p>
+            <button class="btn btn-primary" id="restart-finished-btn" type="button">Volver a empezar</button>
+          </div>
+        </section>
+
+        <section class="instructions" aria-labelledby="usage-title">
+          <h2 id="usage-title">Instrucciones de uso</h2>
+          <ol>
+            <li><strong>Abrir la aplicación:</strong> guarda este archivo con nombre <code>relajacion.html</code> y ábrelo con doble clic en tu navegador.</li>
+            <li><strong>Iniciar la rutina:</strong> pulsa <strong>Iniciar</strong> para comenzar desde el primer paso.</li>
+            <li><strong>Pausar, continuar y reiniciar:</strong> usa <strong>Pausar</strong> para detener el punto exacto, <strong>Continuar</strong> para retomar y <strong>Reiniciar</strong> para volver al inicio.</li>
+            <li><strong>Cambiar ajustes:</strong> utiliza el panel lateral o inferior para activar sonidos, notificaciones, vibración, cambiar tema y modificar duraciones.</li>
+            <li><strong>Si el navegador bloquea las notificaciones:</strong> la app seguirá funcionando y mostrará avisos visuales dentro de la interfaz. También puedes volver a activar el permiso desde la configuración del navegador.</li>
+          </ol>
+          <p class="footer-note">La configuración se guarda automáticamente en tu navegador mediante LocalStorage.</p>
+        </section>
+      </section>
+
+      <aside class="settings-panel" aria-label="Panel de ajustes">
+        <section class="card" aria-labelledby="settings-title">
+          <div class="section-title">
+            <div>
+              <h2 id="settings-title">Ajustes</h2>
+              <p>Todos los cambios se guardan automáticamente en este navegador.</p>
+            </div>
+          </div>
+
+          <div class="settings-list">
+            <div class="setting-item">
+              <div class="setting-head">
+                <label for="sound-toggle">Sonidos suaves</label>
+                <input class="toggle" id="sound-toggle" type="checkbox" role="switch" aria-describedby="sound-help" />
+              </div>
+              <small id="sound-help">Usa Web Audio API para inicio, cambio de paso y final.</small>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-head">
+                <label for="notification-toggle">Notificaciones</label>
+                <input class="toggle" id="notification-toggle" type="checkbox" role="switch" aria-describedby="notification-help" />
+              </div>
+              <small id="notification-help">Muestra avisos al completar cada paso y al finalizar la rutina.</small>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-head">
+                <label for="vibration-toggle">Vibración</label>
+                <input class="toggle" id="vibration-toggle" type="checkbox" role="switch" aria-describedby="vibration-help" />
+              </div>
+              <small id="vibration-help">Solo en dispositivos compatibles y si el navegador lo permite.</small>
+            </div>
+
+            <fieldset class="setting-item">
+              <legend>Tema</legend>
+              <div class="radio-group">
+                <label class="choice" for="theme-light">
+                  <input id="theme-light" name="theme" type="radio" value="light" />
+                  <span>Claro</span>
+                </label>
+                <label class="choice" for="theme-dark">
+                  <input id="theme-dark" name="theme" type="radio" value="dark" />
+                  <span>Oscuro</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="setting-item" aria-describedby="durations-help duration-summary message-box">
+              <legend>Duraciones por paso (1 a 10 min)</legend>
+              <div class="duration-grid">
+                <div class="duration-field">
+                  <label for="duration-breathing">Respiración profunda</label>
+                  <input id="duration-breathing" type="number" min="1" max="10" step="1" inputmode="numeric" />
+                </div>
+                <div class="duration-field">
+                  <label for="duration-muscle">Relajación muscular</label>
+                  <input id="duration-muscle" type="number" min="1" max="10" step="1" inputmode="numeric" />
+                </div>
+                <div class="duration-field">
+                  <label for="duration-mindfulness">Atención plena</label>
+                  <input id="duration-mindfulness" type="number" min="1" max="10" step="1" inputmode="numeric" />
+                </div>
+                <div class="duration-field">
+                  <label for="duration-closing">Cierre positivo</label>
+                  <input id="duration-closing" type="number" min="1" max="10" step="1" inputmode="numeric" />
+                </div>
+              </div>
+              <small id="durations-help">Puedes personalizar las duraciones. La app validará los límites y mantendrá un total de 10 minutos cuando sea necesario.</small>
+              <div class="duration-summary" id="duration-summary">Total configurado: 10 minutos</div>
+              <div class="inline-message" id="message-box" aria-live="polite">Se aplican duraciones por defecto según el momento del día hasta que personalices los valores.</div>
+            </fieldset>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="sr-only" id="screen-reader-updates" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'relajacionApp.settings.v1';
+      const ROUTINE_TOTAL_MINUTES = 10;
+      const TOTAL_STEPS = 4;
+      const MS_PER_SECOND = 1000;
+      const MIN_DURATION = 1;
+      const MAX_DURATION = 10;
+
+      const STEP_DEFINITIONS = [
+        {
+          id: 'breathing',
+          name: 'Respiración profunda',
+          baseRecommended: 3,
+          objective: 'Regular la respiración y reducir la activación física.',
+          benefit: 'Mayor calma, foco mental y sensación de control.',
+          description: 'Usa la técnica 4-2-6: inhala 4 segundos, mantén 2 y exhala 6.',
+          guide: 'Sigue la animación y acompasa el aire con la instrucción visible: inhala, mantén y exhala.',
+          sequence: [
+            { label: 'Inhala', seconds: 4, className: 'expand', detail: 'Llena el abdomen y el pecho con suavidad.' },
+            { label: 'Mantén', seconds: 2, className: 'hold', detail: 'Sostén el aire sin tensión.' },
+            { label: 'Exhala', seconds: 6, className: 'contract', detail: 'Suelta lentamente y afloja los hombros.' }
+          ]
+        },
+        {
+          id: 'muscle',
+          name: 'Relajación muscular',
+          baseRecommended: 3,
+          objective: 'Soltar tensión acumulada en el cuerpo de forma progresiva.',
+          benefit: 'Disminución de rigidez, alivio físico y sensación de descanso.',
+          description: 'Alterna tensión suave y relajación en distintos grupos musculares.',
+          guide: 'Aprieta durante unos segundos sin forzar y luego libera de forma consciente. Recorre manos, hombros, mandíbula y piernas.',
+          prompts: [
+            'Aprieta suavemente las manos durante 4 segundos y relaja.',
+            'Eleva los hombros hacia las orejas, mantén y suelta.',
+            'Contrae la mandíbula de forma leve y luego aflójala.',
+            'Tensa piernas y pies unos segundos; después deja caer el peso.'
+          ]
+        },
+        {
+          id: 'mindfulness',
+          name: 'Atención plena',
+          baseRecommended: 3,
+          objective: 'Anclar la atención al presente sin juzgar la experiencia.',
+          benefit: 'Más claridad mental, reducción de rumiación y mayor estabilidad emocional.',
+          description: 'Observa respiración, sensaciones corporales y sonidos cercanos.',
+          guide: 'Lleva la atención al aire entrando y saliendo. Si aparece un pensamiento, reconócelo y vuelve al presente con amabilidad.',
+          prompts: [
+            'Observa tres respiraciones sin intentar cambiarlas.',
+            'Nota el contacto del cuerpo con la silla o el suelo.',
+            'Escucha los sonidos cercanos sin etiquetarlos como buenos o malos.',
+            'Cuando la mente se vaya, vuelve al momento presente con suavidad.'
+          ]
+        },
+        {
+          id: 'closing',
+          name: 'Cierre positivo',
+          baseRecommended: 1,
+          objective: 'Cerrar la práctica con gratitud y una intención amable.',
+          benefit: 'Sensación de cierre, optimismo sereno y mayor bienestar emocional.',
+          description: 'Haz una breve reflexión de gratitud y reconoce algo positivo del momento.',
+          guide: 'Piensa en algo pequeño por lo que estés agradecido y elige una intención sencilla para seguir el día con calma.',
+          prompts: [
+            'Nombra mentalmente una cosa que agradeces hoy.',
+            'Reconoce un esfuerzo personal que valoras en ti.',
+            'Elige una intención tranquila para lo que viene después.',
+            'Respira una vez más y permite que el cuerpo integre la práctica.'
+          ]
+        }
+      ];
+
+      const state = {
+        settings: {
+          theme: 'light',
+          soundEnabled: true,
+          notificationsEnabled: false,
+          vibrationEnabled: false,
+          durations: {},
+          customizedDurations: false
+        },
+        routine: {
+          status: 'idle',
+          currentStepIndex: 0,
+          stepRemainingSeconds: 0,
+          totalRemainingSeconds: 0,
+          totalSeconds: 0,
+          elapsedInStep: 0,
+          elapsedTotal: 0,
+          startedOnce: false,
+          completed: false,
+          lastTickTimestamp: 0,
+          animationCycleSeconds: 0,
+          notificationPermissionRequested: false
+        },
+        timerId: null,
+        audioContext: null
+      };
+
+      const els = {
+        body: document.body,
+        stepCounter: document.getElementById('step-counter'),
+        currentStepTitle: document.getElementById('current-step-title'),
+        statusChip: document.getElementById('status-chip'),
+        stepObjective: document.getElementById('step-objective'),
+        stepBenefit: document.getElementById('step-benefit'),
+        stepGuide: document.getElementById('step-guide'),
+        liveInstruction: document.getElementById('live-instruction'),
+        stepTime: document.getElementById('step-time'),
+        totalTime: document.getElementById('total-time'),
+        stepProgress: document.getElementById('step-progress'),
+        totalProgress: document.getElementById('total-progress'),
+        stepProgressText: document.getElementById('step-progress-text'),
+        totalProgressText: document.getElementById('total-progress-text'),
+        breathOrb: document.getElementById('breath-orb'),
+        breathLabel: document.getElementById('breath-label'),
+        breathSubtext: document.getElementById('breath-subtext'),
+        startBtn: document.getElementById('start-btn'),
+        pauseBtn: document.getElementById('pause-btn'),
+        resumeBtn: document.getElementById('resume-btn'),
+        resetBtn: document.getElementById('reset-btn'),
+        restartFinishedBtn: document.getElementById('restart-finished-btn'),
+        finalScreen: document.getElementById('final-screen'),
+        finalMessage: document.getElementById('final-message'),
+        soundToggle: document.getElementById('sound-toggle'),
+        notificationToggle: document.getElementById('notification-toggle'),
+        vibrationToggle: document.getElementById('vibration-toggle'),
+        themeLight: document.getElementById('theme-light'),
+        themeDark: document.getElementById('theme-dark'),
+        durationBreathing: document.getElementById('duration-breathing'),
+        durationMuscle: document.getElementById('duration-muscle'),
+        durationMindfulness: document.getElementById('duration-mindfulness'),
+        durationClosing: document.getElementById('duration-closing'),
+        durationSummary: document.getElementById('duration-summary'),
+        messageBox: document.getElementById('message-box'),
+        srUpdates: document.getElementById('screen-reader-updates'),
+        progressBars: Array.from(document.querySelectorAll('[role="progressbar"]'))
+      };
+
+      function init() {
+        loadSettings();
+        applyTheme(state.settings.theme);
+        ensureDurationsInitialized();
+        bindEvents();
+        resetRoutineState(false);
+        renderAll();
+      }
+
+      function bindEvents() {
+        els.startBtn.addEventListener('click', startRoutine);
+        els.pauseBtn.addEventListener('click', pauseRoutine);
+        els.resumeBtn.addEventListener('click', resumeRoutine);
+        els.resetBtn.addEventListener('click', () => resetRoutineState(true));
+        els.restartFinishedBtn.addEventListener('click', () => {
+          resetRoutineState(true);
+          startRoutine();
+        });
+
+        els.soundToggle.addEventListener('change', () => {
+          state.settings.soundEnabled = els.soundToggle.checked;
+          saveSettings();
+          showInlineMessage('Ajuste de sonidos actualizado.', 'success');
+        });
+
+        els.notificationToggle.addEventListener('change', async () => {
+          const enabled = els.notificationToggle.checked;
+          if (enabled) {
+            const granted = await requestNotificationPermission();
+            state.settings.notificationsEnabled = granted;
+            els.notificationToggle.checked = granted;
+            showInlineMessage(
+              granted
+                ? 'Notificaciones activadas.'
+                : 'No se pudieron activar las notificaciones. Se usarán avisos visuales dentro de la app.',
+              granted ? 'success' : 'warning'
+            );
+          } else {
+            state.settings.notificationsEnabled = false;
+            showInlineMessage('Notificaciones desactivadas.', 'success');
+          }
+          saveSettings();
+        });
+
+        els.vibrationToggle.addEventListener('change', () => {
+          state.settings.vibrationEnabled = els.vibrationToggle.checked;
+          saveSettings();
+          if (state.settings.vibrationEnabled && !supportsVibration()) {
+            showInlineMessage('Este navegador o dispositivo no soporta vibración. La rutina seguirá funcionando sin ese feedback.', 'warning');
+          } else {
+            showInlineMessage('Ajuste de vibración actualizado.', 'success');
+          }
+        });
+
+        els.themeLight.addEventListener('change', onThemeChange);
+        els.themeDark.addEventListener('change', onThemeChange);
+
+        [
+          ['breathing', els.durationBreathing],
+          ['muscle', els.durationMuscle],
+          ['mindfulness', els.durationMindfulness],
+          ['closing', els.durationClosing]
+        ].forEach(([key, input]) => {
+          input.addEventListener('change', () => handleDurationChange(key, input.value));
+          input.addEventListener('blur', () => handleDurationChange(key, input.value));
+        });
+      }
+
+      function onThemeChange() {
+        const theme = els.themeDark.checked ? 'dark' : 'light';
+        state.settings.theme = theme;
+        applyTheme(theme);
+        saveSettings();
+      }
+
+      function applyTheme(theme) {
+        const safeTheme = theme === 'dark' ? 'dark' : 'light';
+        els.body.setAttribute('data-theme', safeTheme);
+        els.themeLight.checked = safeTheme === 'light';
+        els.themeDark.checked = safeTheme === 'dark';
+      }
+
+      function loadSettings() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+
+          state.settings.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+          state.settings.soundEnabled = Boolean(parsed.soundEnabled);
+          state.settings.notificationsEnabled = Boolean(parsed.notificationsEnabled);
+          state.settings.vibrationEnabled = Boolean(parsed.vibrationEnabled);
+          state.settings.customizedDurations = Boolean(parsed.customizedDurations);
+          state.settings.durations = sanitizeDurations(parsed.durations || {});
+        } catch (error) {
+          console.warn('No se pudieron cargar los ajustes guardados.', error);
+        }
+      }
+
+      function saveSettings() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.settings));
+        } catch (error) {
+          console.warn('No se pudieron guardar los ajustes.', error);
+        }
+      }
+
+      function sanitizeDurations(durations) {
+        const clean = {};
+        STEP_DEFINITIONS.forEach((step) => {
+          const value = Number.parseInt(durations[step.id], 10);
+          clean[step.id] = Number.isFinite(value)
+            ? clamp(value, MIN_DURATION, MAX_DURATION)
+            : step.baseRecommended;
+        });
+        return clean;
+      }
+
+      function ensureDurationsInitialized() {
+        const hasAll = STEP_DEFINITIONS.every((step) => Number.isFinite(Number(state.settings.durations[step.id])));
+        if (state.settings.customizedDurations && hasAll) {
+          state.settings.durations = sanitizeDurations(state.settings.durations);
+          normalizeDurationsToTenIfPossible();
+        } else {
+          state.settings.durations = getDefaultDurationsForCurrentTime();
+          state.settings.customizedDurations = false;
+          saveSettings();
+        }
+      }
+
+      function getDefaultDurationsForCurrentTime() {
+        const hour = new Date().getHours();
+        if (hour >= 6 && hour <= 11) {
+          return { breathing: 2, muscle: 3, mindfulness: 3, closing: 2 };
+        }
+        if (hour >= 12 && hour <= 15) {
+          return { breathing: 3, muscle: 2, mindfulness: 3, closing: 2 };
+        }
+        if (hour >= 16 && hour <= 20) {
+          return { breathing: 3, muscle: 3, mindfulness: 2, closing: 2 };
+        }
+        return { breathing: 4, muscle: 3, mindfulness: 2, closing: 1 };
+      }
+
+      function handleDurationChange(stepId, rawValue) {
+        const parsed = Number.parseInt(String(rawValue).trim(), 10);
+        if (!Number.isFinite(parsed)) {
+          renderDurationInputs();
+          showInlineMessage('Introduce un número entero entre 1 y 10 minutos.', 'warning');
+          return;
+        }
+
+        const clampedValue = clamp(parsed, MIN_DURATION, MAX_DURATION);
+        if (parsed !== clampedValue) {
+          showInlineMessage('Cada paso debe estar entre 1 y 10 minutos. Se ha ajustado automáticamente.', 'warning');
+        }
+
+        state.settings.durations[stepId] = clampedValue;
+        state.settings.customizedDurations = true;
+        normalizeDurationsToTenIfPossible(stepId);
+        saveSettings();
+        renderDurationInputs();
+        updateRoutineDurationsAfterSettingsChange();
+      }
+
+      function normalizeDurationsToTenIfPossible(changedStepId) {
+        const stepIds = STEP_DEFINITIONS.map((step) => step.id);
+        let total = getTotalConfiguredMinutes();
+        if (total === ROUTINE_TOTAL_MINUTES) return;
+
+        const adjustable = stepIds.filter((id) => id !== changedStepId);
+        if (!adjustable.length) return;
+
+        let safety = 50;
+        while (total !== ROUTINE_TOTAL_MINUTES && safety > 0) {
+          safety -= 1;
+          const diff = ROUTINE_TOTAL_MINUTES - total;
+          let updated = false;
+
+          for (const id of adjustable) {
+            const current = state.settings.durations[id];
+            if (diff > 0 && current < MAX_DURATION) {
+              state.settings.durations[id] += 1;
+              updated = true;
+              break;
+            }
+            if (diff < 0 && current > MIN_DURATION) {
+              state.settings.durations[id] -= 1;
+              updated = true;
+              break;
+            }
+          }
+
+          if (!updated) break;
+          total = getTotalConfiguredMinutes();
+        }
+      }
+
+      function getTotalConfiguredMinutes() {
+        return STEP_DEFINITIONS.reduce((sum, step) => sum + Number(state.settings.durations[step.id] || 0), 0);
+      }
+
+      function updateRoutineDurationsAfterSettingsChange() {
+        const total = getTotalConfiguredMinutes();
+        if (total !== ROUTINE_TOTAL_MINUTES) {
+          showInlineMessage(
+            `No ha sido posible mantener exactamente ${ROUTINE_TOTAL_MINUTES} minutos con los límites actuales. Revisa los valores.`,
+            'warning'
+          );
+        } else {
+          showInlineMessage('Duraciones actualizadas y guardadas.', 'success');
+        }
+
+        if (state.routine.status === 'idle' || state.routine.completed) {
+          resetRoutineState(false);
+        } else {
+          recalculateRemainingTimesAfterDurationChange();
+          renderAll();
+        }
+      }
+
+      function recalculateRemainingTimesAfterDurationChange() {
+        const currentStep = getCurrentStep();
+        if (!currentStep) return;
+        const currentStepDuration = getStepDurationSeconds(currentStep.id);
+        state.routine.stepRemainingSeconds = clamp(
+          currentStepDuration - state.routine.elapsedInStep,
+          0,
+          currentStepDuration
+        );
+        state.routine.totalSeconds = getTotalRoutineSeconds();
+        state.routine.totalRemainingSeconds = clamp(
+          state.routine.totalSeconds - state.routine.elapsedTotal,
+          0,
+          state.routine.totalSeconds
+        );
+      }
+
+      function resetRoutineState(announce) {
+        stopTimer();
+        state.routine.status = 'idle';
+        state.routine.currentStepIndex = 0;
+        state.routine.elapsedInStep = 0;
+        state.routine.elapsedTotal = 0;
+        state.routine.startedOnce = false;
+        state.routine.completed = false;
+        state.routine.totalSeconds = getTotalRoutineSeconds();
+        state.routine.totalRemainingSeconds = state.routine.totalSeconds;
+        state.routine.stepRemainingSeconds = getStepDurationSeconds(STEP_DEFINITIONS[0].id);
+        state.routine.lastTickTimestamp = 0;
+        state.routine.animationCycleSeconds = 0;
+        setBreathingVisual('Inhala', 'Respiración 4-2-6', 'expand');
+        els.finalScreen.classList.remove('active');
+        if (announce) {
+          announceLive('Rutina reiniciada. Lista para empezar de nuevo.');
+          showInlineMessage('Rutina reiniciada.', 'success');
+        }
+        renderAll();
+      }
+
+      function startRoutine() {
+        if (state.routine.status === 'running') return;
+        if (!state.routine.startedOnce) {
+          resetRoutineState(false);
+          state.routine.startedOnce = true;
+        }
+        state.routine.status = 'running';
+        state.routine.completed = false;
+        state.routine.lastTickTimestamp = performance.now();
+        els.finalScreen.classList.remove('active');
+        maybeRequestNotificationsOnStart();
+        playSound('start');
+        announceLive(`Rutina iniciada. ${getCurrentStep().name}.`);
+        updateStatusChip('En curso');
+        startTimer();
+        renderAll();
+      }
+
+      function pauseRoutine() {
+        if (state.routine.status !== 'running') return;
+        stopTimer();
+        state.routine.status = 'paused';
+        updateStatusChip('En pausa');
+        announceLive('Rutina en pausa.');
+        renderAll();
+      }
+
+      function resumeRoutine() {
+        if (state.routine.status !== 'paused') return;
+        state.routine.status = 'running';
+        state.routine.lastTickTimestamp = performance.now();
+        startTimer();
+        updateStatusChip('En curso');
+        announceLive('Rutina reanudada.');
+        renderAll();
+      }
+
+      function finishRoutine() {
+        stopTimer();
+        state.routine.status = 'finished';
+        state.routine.completed = true;
+        state.routine.totalRemainingSeconds = 0;
+        state.routine.stepRemainingSeconds = 0;
+        updateStatusChip('Completada');
+        playSound('finish');
+        vibrate([140, 50, 140]);
+        sendStepNotification('Rutina completada', 'Has terminado tu práctica de relajación y bienestar.');
+        els.finalScreen.classList.add('active');
+        els.finalScreen.focus();
+        els.finalMessage.textContent = 'Has terminado esta práctica. Respira con calma y observa cualquier sensación de alivio o claridad.';
+        setBreathingVisual('Bien hecho', 'Rutina finalizada', 'hold');
+        announceLive('Rutina completada. Puedes volver a empezar cuando quieras.');
+        renderAll();
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.timerId = window.setInterval(onTick, 250);
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          window.clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function onTick() {
+        if (state.routine.status !== 'running') return;
+
+        const now = performance.now();
+        const elapsedMs = now - state.routine.lastTickTimestamp;
+        if (elapsedMs < MS_PER_SECOND) {
+          updateVisualGuidance(elapsedMs / MS_PER_SECOND);
+          return;
+        }
+
+        const elapsedSeconds = Math.floor(elapsedMs / MS_PER_SECOND);
+        state.routine.lastTickTimestamp += elapsedSeconds * MS_PER_SECOND;
+
+        for (let i = 0; i < elapsedSeconds; i += 1) {
+          applyOneSecondTick();
+          if (state.routine.status !== 'running') break;
+        }
+
+        renderAll();
+      }
+
+      function applyOneSecondTick() {
+        const currentStep = getCurrentStep();
+        if (!currentStep) {
+          finishRoutine();
+          return;
+        }
+
+        state.routine.elapsedInStep += 1;
+        state.routine.elapsedTotal += 1;
+        state.routine.stepRemainingSeconds = Math.max(0, state.routine.stepRemainingSeconds - 1);
+        state.routine.totalRemainingSeconds = Math.max(0, state.routine.totalRemainingSeconds - 1);
+        state.routine.animationCycleSeconds += 1;
+
+        updateVisualGuidance(1);
+
+        if (state.routine.stepRemainingSeconds <= 0) {
+          handleStepCompletion();
+        } else if (state.routine.totalRemainingSeconds <= 0) {
+          finishRoutine();
+        }
+      }
+
+      function handleStepCompletion() {
+        const completedStep = getCurrentStep();
+        if (completedStep) {
+          sendStepNotification('Paso completado', `Has completado: ${completedStep.name}.`);
+        }
+
+        if (state.routine.currentStepIndex >= TOTAL_STEPS - 1) {
+          finishRoutine();
+          return;
+        }
+
+        state.routine.currentStepIndex += 1;
+        state.routine.elapsedInStep = 0;
+        state.routine.animationCycleSeconds = 0;
+        const nextStep = getCurrentStep();
+        state.routine.stepRemainingSeconds = getStepDurationSeconds(nextStep.id);
+        playSound('step');
+        vibrate(80);
+        announceLive(`Paso ${state.routine.currentStepIndex + 1} de ${TOTAL_STEPS}: ${nextStep.name}.`);
+        updateStatusChip('En curso');
+        renderAll();
+      }
+
+      function getCurrentStep() {
+        return STEP_DEFINITIONS[state.routine.currentStepIndex] || null;
+      }
+
+      function getStepDurationSeconds(stepId) {
+        return Number(state.settings.durations[stepId] || 0) * 60;
+      }
+
+      function getTotalRoutineSeconds() {
+        return STEP_DEFINITIONS.reduce((sum, step) => sum + getStepDurationSeconds(step.id), 0);
+      }
+
+      function renderAll() {
+        renderSettings();
+        renderCurrentStep();
+        renderTimers();
+        renderProgress();
+        renderControls();
+      }
+
+      function renderSettings() {
+        els.soundToggle.checked = state.settings.soundEnabled;
+        els.notificationToggle.checked = state.settings.notificationsEnabled;
+        els.vibrationToggle.checked = state.settings.vibrationEnabled;
+        applyTheme(state.settings.theme);
+        renderDurationInputs();
+      }
+
+      function renderDurationInputs() {
+        els.durationBreathing.value = state.settings.durations.breathing;
+        els.durationMuscle.value = state.settings.durations.muscle;
+        els.durationMindfulness.value = state.settings.durations.mindfulness;
+        els.durationClosing.value = state.settings.durations.closing;
+        const total = getTotalConfiguredMinutes();
+        els.durationSummary.textContent = `Total configurado: ${total} minuto${total === 1 ? '' : 's'}`;
+      }
+
+      function renderCurrentStep() {
+        const step = getCurrentStep() || STEP_DEFINITIONS[0];
+        els.stepCounter.textContent = `Paso ${Math.min(state.routine.currentStepIndex + 1, TOTAL_STEPS)} de ${TOTAL_STEPS}`;
+        els.currentStepTitle.textContent = step.name;
+        els.stepObjective.textContent = step.objective;
+        els.stepBenefit.textContent = step.benefit;
+        els.stepGuide.textContent = step.guide;
+
+        if (state.routine.completed || state.routine.status === 'finished') {
+          els.liveInstruction.textContent = 'Rutina finalizada. Puedes respirar una vez más y volver a empezar cuando lo desees.';
+          return;
+        }
+
+        if (state.routine.status === 'idle') {
+          if (step.id === 'breathing') {
+            els.liveInstruction.textContent = 'Sigue la animación: inhala, mantén y exhala cuando pulses Iniciar.';
+          } else {
+            els.liveInstruction.textContent = step.description;
+          }
+          return;
+        }
+
+        if (step.id !== 'breathing') {
+          const promptText = getGuidedPrompt(step);
+          els.liveInstruction.textContent = promptText;
+          setBreathingVisual(getStepShortLabel(step), 'Guía activa', 'hold');
+        }
+      }
+
+      function renderTimers() {
+        els.stepTime.textContent = formatTime(state.routine.stepRemainingSeconds);
+        els.totalTime.textContent = formatTime(state.routine.totalRemainingSeconds);
+      }
+
+      function renderProgress() {
+        const step = getCurrentStep() || STEP_DEFINITIONS[0];
+        const stepDuration = getStepDurationSeconds(step.id) || 1;
+        const totalDuration = state.routine.totalSeconds || getTotalRoutineSeconds() || 1;
+        const stepProgress = clamp((state.routine.elapsedInStep / stepDuration) * 100, 0, 100);
+        const totalProgress = clamp((state.routine.elapsedTotal / totalDuration) * 100, 0, 100);
+
+        els.stepProgress.style.width = `${stepProgress}%`;
+        els.totalProgress.style.width = `${totalProgress}%`;
+        els.stepProgressText.textContent = `${Math.round(stepProgress)}%`;
+        els.totalProgressText.textContent = `${Math.round(totalProgress)}%`;
+
+        if (els.progressBars[0]) {
+          els.progressBars[0].setAttribute('aria-valuenow', String(Math.round(stepProgress)));
+          els.progressBars[0].setAttribute('aria-valuetext', `${Math.round(stepProgress)} por ciento del paso completado`);
+        }
+        if (els.progressBars[1]) {
+          els.progressBars[1].setAttribute('aria-valuenow', String(Math.round(totalProgress)));
+          els.progressBars[1].setAttribute('aria-valuetext', `${Math.round(totalProgress)} por ciento de la rutina completado`);
+        }
+      }
+
+      function renderControls() {
+        const status = state.routine.status;
+        const isRunning = status === 'running';
+        const isPaused = status === 'paused';
+        const isFinished = status === 'finished';
+
+        els.startBtn.disabled = isRunning;
+        els.pauseBtn.disabled = !isRunning;
+        els.resumeBtn.disabled = !isPaused;
+        els.resetBtn.disabled = false;
+        els.restartFinishedBtn.disabled = false;
+
+        if (isFinished) {
+          els.startBtn.disabled = true;
+          els.pauseBtn.disabled = true;
+          els.resumeBtn.disabled = true;
+        }
+      }
+
+      function updateVisualGuidance(partialSeconds) {
+        const step = getCurrentStep();
+        if (!step || step.id !== 'breathing') return;
+
+        const sequence = step.sequence;
+        const cycleLength = sequence.reduce((sum, item) => sum + item.seconds, 0);
+        const elapsedWithinCycle = (state.routine.elapsedInStep + partialSeconds) % cycleLength;
+        let accumulator = 0;
+        let currentPhase = sequence[0];
+
+        for (const phase of sequence) {
+          accumulator += phase.seconds;
+          if (elapsedWithinCycle < accumulator) {
+            currentPhase = phase;
+            break;
+          }
+        }
+
+        setBreathingVisual(currentPhase.label, currentPhase.detail, currentPhase.className);
+        els.liveInstruction.textContent = `${currentPhase.label}. ${currentPhase.detail}`;
+      }
+
+      function setBreathingVisual(label, detail, className) {
+        els.breathLabel.textContent = label;
+        els.breathSubtext.textContent = detail;
+        els.breathOrb.classList.remove('expand', 'hold', 'contract');
+        if (className) {
+          els.breathOrb.classList.add(className);
+        }
+      }
+
+      function getGuidedPrompt(step) {
+        if (!Array.isArray(step.prompts) || step.prompts.length === 0) {
+          return step.description;
+        }
+        const elapsed = state.routine.elapsedInStep;
+        const promptIndex = Math.floor(elapsed / 15) % step.prompts.length;
+        return step.prompts[promptIndex];
+      }
+
+      function getStepShortLabel(step) {
+        switch (step.id) {
+          case 'muscle': return 'Suelta tensión';
+          case 'mindfulness': return 'Observa el presente';
+          case 'closing': return 'Cierre positivo';
+          default: return 'Respira';
+        }
+      }
+
+      async function maybeRequestNotificationsOnStart() {
+        if (!state.settings.notificationsEnabled || state.routine.notificationPermissionRequested) return;
+        state.routine.notificationPermissionRequested = true;
+        const granted = await requestNotificationPermission();
+        state.settings.notificationsEnabled = granted;
+        els.notificationToggle.checked = granted;
+        saveSettings();
+        if (!granted) {
+          showInlineMessage('Las notificaciones no están disponibles o se han denegado. Se mostrarán avisos visuales dentro de la app.', 'warning');
+        }
+      }
+
+      async function requestNotificationPermission() {
+        if (!('Notification' in window)) {
+          return false;
+        }
+        try {
+          if (Notification.permission === 'granted') {
+            return true;
+          }
+          if (Notification.permission === 'denied') {
+            return false;
+          }
+          const result = await Notification.requestPermission();
+          return result === 'granted';
+        } catch (error) {
+          console.warn('No se pudo solicitar permiso de notificaciones.', error);
+          return false;
+        }
+      }
+
+      function sendStepNotification(title, body) {
+        if (state.settings.notificationsEnabled && 'Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification(title, { body, silent: true });
+            return;
+          } catch (error) {
+            console.warn('No se pudo mostrar la notificación.', error);
+          }
+        }
+        showInlineMessage(`${title}: ${body}`, 'success');
+      }
+
+      function supportsVibration() {
+        return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+      }
+
+      function vibrate(pattern) {
+        if (!state.settings.vibrationEnabled || !supportsVibration()) return;
+        try {
+          navigator.vibrate(pattern);
+        } catch (error) {
+          console.warn('No se pudo activar la vibración.', error);
+        }
+      }
+
+      function getAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          return null;
+        }
+        if (!state.audioContext) {
+          state.audioContext = new AudioContextClass();
+        }
+        return state.audioContext;
+      }
+
+      function playSound(kind) {
+        if (!state.settings.soundEnabled) return;
+        const context = getAudioContext();
+        if (!context) return;
+
+        try {
+          if (context.state === 'suspended') {
+            context.resume().catch(() => {});
+          }
+
+          const presets = {
+            start: [
+              { freq: 392, duration: 0.16, delay: 0 },
+              { freq: 523.25, duration: 0.22, delay: 0.12 }
+            ],
+            step: [
+              { freq: 440, duration: 0.12, delay: 0 },
+              { freq: 587.33, duration: 0.16, delay: 0.1 }
+            ],
+            finish: [
+              { freq: 392, duration: 0.15, delay: 0 },
+              { freq: 523.25, duration: 0.18, delay: 0.11 },
+              { freq: 659.25, duration: 0.26, delay: 0.24 }
+            ]
+          };
+
+          const notes = presets[kind] || presets.step;
+          const now = context.currentTime;
+          notes.forEach((note) => {
+            const oscillator = context.createOscillator();
+            const gain = context.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.value = note.freq;
+            gain.gain.setValueAtTime(0.0001, now + note.delay);
+            gain.gain.exponentialRampToValueAtTime(0.05, now + note.delay + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + note.delay + note.duration);
+            oscillator.connect(gain);
+            gain.connect(context.destination);
+            oscillator.start(now + note.delay);
+            oscillator.stop(now + note.delay + note.duration + 0.02);
+          });
+        } catch (error) {
+          console.warn('No se pudo reproducir el sonido.', error);
+        }
+      }
+
+      function showInlineMessage(message, kind) {
+        els.messageBox.textContent = message;
+        els.messageBox.setAttribute('data-kind', kind || 'success');
+      }
+
+      function announceLive(message) {
+        els.srUpdates.textContent = '';
+        window.setTimeout(() => {
+          els.srUpdates.textContent = message;
+        }, 30);
+      }
+
+      function updateStatusChip(text) {
+        els.statusChip.textContent = text;
+      }
+
+      function formatTime(totalSeconds) {
+        const safeSeconds = Math.max(0, Number(totalSeconds) || 0);
+        const minutes = Math.floor(safeSeconds / 60);
+        const seconds = safeSeconds % 60;
+        return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+
+      function clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
+      }
+
+      window.addEventListener('beforeunload', stopTimer);
+      init();
+    }());
+  </script>
+</body>
+</html>
